@@ -2,7 +2,7 @@
 
 One AI. Every device. Everywhere.
 
-A JARVIS-inspired personal AI assistant built as a single responsive web app. Every visible control is wired to real behaviour: documents are parsed in your browser, answers are quoted with page citations, spreadsheets are computed, reminders are scheduled, and devices pair over a live channel.
+A personal AI assistant built as a single responsive web app. Every visible control is wired to real behaviour: documents are parsed in your browser, answers are quoted with page citations, spreadsheets are computed, reminders are scheduled, and devices pair over a live channel.
 
 **Created by Naghul Pranav K R**
 
