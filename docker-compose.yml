@@ -1,0 +1,26 @@
+services:
+  echo-companion:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: echo-companion
+    ports:
+      - "3000:3000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+      - ECHO_ALLOW_UNAUTHENTICATED_REMOTE=1
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      - ECHO_MODEL=${ECHO_MODEL:-gpt-4o-mini}
+      - ECHO_TRANSCRIBE_MODEL=${ECHO_TRANSCRIBE_MODEL:-whisper-1}
+      - ECHO_VISION_MODEL=${ECHO_VISION_MODEL:-gpt-4o-mini}
+      - TAVILY_API_KEY=${TAVILY_API_KEY:-}
+      - ECHO_ACCESS_TOKEN=${ECHO_ACCESS_TOKEN:-}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
